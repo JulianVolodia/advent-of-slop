@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b8232f">
+  <title>JulianVolodia | Advent of AI Slop</title>
+  <meta name="description" content="What JulianVolodia built for Advent of AI Slop: one small browser app a day, 1 to 24 December 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Advent of AI Slop">
+  <meta property="og:title" content="JulianVolodia | Advent of AI Slop">
+  <meta property="og:description" content="What JulianVolodia built for Advent of AI Slop: one small browser app a day, 1 to 24 December 2026.">
+  <meta property="og:url" content="https://julianvolodia.github.io/advent-of-slop/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23b8232f'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #f6efe3;
+      --ink: #2b1d14;
+      --muted: #8a7a6b;
+      --red: #b8232f;
+      --blue: #2f5d8c;
+      --cream: #efe3c8;
+      --green: #2f6b45;
+      --gold: #c8962e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+    .back { font-size: 14px; margin: 0 0 12px; }
+    .back a { color: var(--muted); }
+    .by-who { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); }
+    h1 { font-size: 28px; margin: 0; }
+    h1 a { color: inherit; }
+    .built { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+    .frame {
+      background: #fffaf0;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .weekdays, .month {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+    .weekdays { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: center; margin-bottom: 6px; }
+    .month { list-style: none; margin: 0; padding: 0; }
+    .door {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--tone);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 20px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .door.red { --tone: var(--red); color: #fffaf0; }
+    .door.blue { --tone: var(--blue); color: #fffaf0; }
+    .door.green { --tone: var(--green); color: #fffaf0; }
+    .door.cream { --tone: var(--cream); }
+    .door.gold { --tone: var(--gold); }
+    .door.open-day { outline: 3px dashed var(--ink); outline-offset: 3px; }
+    .door.locked { opacity: .45; }
+    .door.built a {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: inherit;
+      text-decoration: none;
+      padding: 6px;
+      text-align: center;
+    }
+    .door.built a:hover, .door.built a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .door.built:hover { transform: translateY(-2px); box-shadow: 0 4px 0 var(--ink); }
+    .door .num { font-size: 20px; }
+    .door .name { font-size: 11px; font-weight: 400; line-height: 1.2; margin-top: 4px; }
+    footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
+    footer a { color: var(--muted); }
+    @media (max-width: 560px) {
+      .door { font-size: 15px; }
+      .door .name { font-size: 9px; }
+      .weekdays { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .door { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="https://github.com/JulianVolodia">github.com/JulianVolodia</a></p>
+    <header class="by-who">
+      <img class="avatar" alt="" width="48" height="48" src="https://github.com/JulianVolodia.png">
+      <div>
+        <h1>JulianVolodia | Advent of AI Slop</h1>
+        <p class="built" id="built"></p>
+      </div>
+    </header>
+
+    <div class="frame">
+      <div class="weekdays" aria-hidden="true">
+        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+      </div>
+      <ol class="month" id="month"></ol>
+    </div>
+
+    <footer>
+      Source: <a href="https://github.com/JulianVolodia/advent-of-slop">github.com/JulianVolodia/advent-of-slop</a>
+    </footer>
+  </main>
+
+  <script>
+    // One entry per day: the repository name (the published page is at
+    // https://julianvolodia.github.io/<repo>/) and the title of the app.
+    // Days without an entry yet stay closed.
+    const DAYS = {
+      1: { repo: 'advent-of-slop-01-living-fishtank', title: 'Living fishtank' },
+      2: { repo: 'advent-of-slop-02-ugly-sweater', title: 'Ugly sweater' },
+      3: { repo: 'advent-of-slop-03-snow-globe', title: 'Snow globe' },
+      4: { repo: 'advent-of-slop-04-cooking-a-dish', title: 'Cooking a dish' },
+      5: { repo: 'advent-of-slop-05-pelican-on-a-bike', title: 'Pelican on a bike' },
+      6: { repo: 'advent-of-slop-06-goldbergs-toy-factory', title: "Goldberg's toy factory" },
+      7: { repo: 'advent-of-slop-07-seasonal-foliage', title: 'Seasonal foliage' },
+      8: { repo: 'advent-of-slop-08-learning-languages', title: 'Learning languages' },
+      9: { repo: 'advent-of-slop-09-feline-havoc', title: 'Feline havoc' },
+      10: { repo: 'advent-of-slop-10-musical-instrument', title: 'Musical instrument' },
+      11: { repo: 'advent-of-slop-11-building-monuments', title: 'Building monuments' },
+    };
+
+    // Colour of each door, as on the calendar: red, blue, cream, green, gold.
+    const TONES = {
+      1: 'red', 2: 'blue', 3: 'cream', 4: 'green', 5: 'green', 6: 'red',
+      7: 'red', 8: 'blue', 9: 'red', 10: 'cream', 11: 'red', 12: 'green',
+      13: 'blue', 14: 'cream', 15: 'cream', 16: 'cream', 17: 'green', 18: 'blue',
+      19: 'green', 20: 'gold', 21: 'gold', 22: 'gold', 23: 'red', 24: 'gold',
+    };
+
+    const month = document.getElementById('month');
+    // December 2026 starts on a Tuesday, so the first door sits in the second column.
+    const firstWeekday = 1; // 0 = Monday
+    for (let i = 0; i < firstWeekday; i++) {
+      const pad = document.createElement('li');
+      pad.setAttribute('aria-hidden', 'true');
+      month.append(pad);
+    }
+
+    let built = 0;
+    for (let day = 1; day <= 24; day++) {
+      const li = document.createElement('li');
+      li.className = `door ${TONES[day]}`;
+      const entry = DAYS[day];
+      if (entry) {
+        built++;
+        li.classList.add('built');
+        const a = document.createElement('a');
+        a.href = `https://julianvolodia.github.io/${entry.repo}/`;
+        a.setAttribute('aria-label', `Day ${day}, ${entry.title}`);
+        const num = document.createElement('span');
+        num.className = 'num';
+        num.textContent = String(day);
+        const name = document.createElement('span');
+        name.className = 'name';
+        name.textContent = entry.title;
+        a.append(num, name);
+        li.append(a);
+      } else {
+        li.classList.add('locked');
+        li.setAttribute('aria-label', `Day ${day}: not built yet`);
+        li.textContent = String(day);
+      }
+      month.append(li);
+    }
+
+    document.getElementById('built').textContent =
+      built === 0 ? 'Nothing built yet.' : `Built ${built} of the 24 doors.`;
+  </script>
+</body>
+</html>
