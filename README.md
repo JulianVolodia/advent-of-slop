@@ -19,8 +19,9 @@ Live: https://julianvolodia.github.io/advent-of-slop/
 | 9 | Feline havoc | [advent-of-slop-09-feline-havoc](https://github.com/JulianVolodia/advent-of-slop-09-feline-havoc) |
 | 10 | Musical instrument | [advent-of-slop-10-musical-instrument](https://github.com/JulianVolodia/advent-of-slop-10-musical-instrument) |
 | 11 | Building monuments | [advent-of-slop-11-building-monuments](https://github.com/JulianVolodia/advent-of-slop-11-building-monuments) |
+| 12 | Philosophers fighting | [advent-of-slop-12-philosophers-fighting](https://github.com/JulianVolodia/advent-of-slop-12-philosophers-fighting) |
 
-Doors 12 to 24 stay closed until their app is built.
+Doors 13 to 24 stay closed until their app is built.
 
 ## How it works
 
